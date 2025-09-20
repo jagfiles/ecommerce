@@ -9,6 +9,9 @@
 #  updated_at :datetime         not null
 #
 class User < ApplicationRecord
+  devise :database_authenticatable, :registerable,
+  :recoverable, :rememberable, :validatable
+
   has_many :shopping_carts
   has_one :shopping_cart, -> { where(active:true).order('id DESC')} #el carrito activo que tiene el usuario
 
