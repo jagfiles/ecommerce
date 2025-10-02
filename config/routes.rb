@@ -8,4 +8,9 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "home#index"
   devise_for :users
+
+  resources :products, only: [:index, :show]
+  resources :shopping_carts, only: [:show] do
+    post "add_product/:product_id", to: "shopping_carts#add_product", as: :add_product
+  end
 end

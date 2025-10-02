@@ -29,4 +29,8 @@ class User < ApplicationRecord
   #                    end
   #
   #
+  #Si existe un carrito activo → lo devuelve. Si no existe → lo crea automáticamente.
+  def current_cart
+    shopping_cart || shopping_carts.create!(active: true, status: :created, total: 0)
+  end
 end

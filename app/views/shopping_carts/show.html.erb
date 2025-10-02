@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <h1>Mi carrito</h1>
+  <% if @shopping_cart.shopping_cart_products.any? %>
+    <table class="table table-bordered table-striped mt-3">
+      <thead class="table-dark">
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Precio Unitario</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% total = 0 %>
+        <% @shopping_cart.shopping_cart_products.each do |item| %>
+          <% subtotal = item.quantity * item.product.price %>
+          <% total += subtotal %>
+          <tr>
+            <td><%= item.product.title %></td>
+            <td><%= item.quantity %></td>
+            <td>$<%= item.product.price %></td>
+            <td>$<%= subtotal %></td>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <tr class="fw-bold">
+          <td colspan="3" class="text-end">Total</td>
+          <td>$<%= total %></td>
+        </tr>
+      </tfoot>
+    </table>
+  <% else %>
+    <div class="alert alert-info">Tu carrito está vacío</div>
+  <% end %>
+</div>

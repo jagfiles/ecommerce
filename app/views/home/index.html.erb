@@ -1,5 +1,99 @@
-<h1>Hola Vites</h1>
+<div class="container mt-5">
 
-<ul>
-    <li> asdf </li>
-</ul>
+<div class="container mt-4">
+  <%= form_with url: root_path, method: :get, local: true, class: "d-flex mb-4" do |f| %>
+    <%= f.text_field :query, value: params[:query], placeholder: "Buscar productos...", class: "form-control me-2" %>
+    <%= f.submit "Buscar", class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+  <!-- Hero / Banner -->
+  <div class="p-5 mb-5 bg-light rounded-3 text-center shadow-sm">
+    <h1 class="display-4">Bienvenido a Mi E-commerce</h1>
+    <p class="lead">Los mejores productos al mejor precio, directo desde nuestra tienda.</p>
+    <% if user_signed_in? %>
+      <%= link_to "Ver productos", products_path, class: "btn btn-primary btn-lg" %>
+      <%= link_to "Ver carrito", shopping_cart_path(current_user.shopping_cart), class: "btn btn-outline-primary btn-lg ms-2" %>
+    <% else %>
+      <%= link_to "Registrate ahora", new_user_registration_path, class: "btn btn-primary btn-lg" %>
+      <%= link_to "Iniciar sesión", new_user_session_path, class: "btn btn-outline-primary btn-lg ms-2" %>
+    <% end %>
+  </div>
+
+
+<div id="recentProductsCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <% @recent_products.each_slice(3).with_index do |products_group, index| %>
+      <div class="carousel-item <%= 'active' if index == 0 %>">
+        <div class="row">
+          <% products_group.each do |product| %>
+            <div class="col-md-4">
+              <div class="card h-100 shadow-sm mb-3">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title"><%= product.title %></h5>
+                  <p class="card-text">Código: <%= product.code %></p>
+                  <p class="card-text fw-bold">$<%= product.total %></p>
+                  <div class="mt-auto">
+                    <%= link_to "Ver Producto", product_path(product), class: "btn btn-outline-primary w-100" %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#recentProductsCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#recentProductsCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Siguiente</span>
+  </button>
+</div>
+
+
+  <!-- Productos destacados -->
+  <h2 class="mb-4">Productos Destacados</h2>
+  <div class="row">
+    <% @featured_products.each do |product| %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+
+            <h5 class="card-title"><%= product.title %></h5>
+            <p class="card-text">Código: <%= product.code %></p>
+            <p class="card-text fw-bold">$<%= product.total %></p>
+
+            <% if product.stock <= 5 %>
+              <span class="badge bg-danger mb-2">Stock limitado</span>
+            <% elsif product.discount? %>
+              <span class="badge bg-success mb-2">Descuento</span>
+            <% end %>
+
+            <div class="mt-auto">
+              <%= link_to "Ver Producto", product_path(product), class: "btn btn-outline-primary w-100 mb-2" %>
+
+              <% if user_signed_in? %>
+                <%= button_to "Agregar al carrito", shopping_cart_add_product_path(
+                      shopping_cart_id: @current_cart.id,
+                      product_id: product.id
+                    ), method: :post, class: "btn btn-primary w-100" %>
+              <% end %>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-5 py-4 border-top text-center text-muted">
+    &copy; <%= Time.current.year %> Mi E-commerce. Todos los derechos reservados.
+  </footer>
+
+</div>
